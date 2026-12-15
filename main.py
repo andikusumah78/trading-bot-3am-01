@@ -22,6 +22,9 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
+    # Read it back and fail loudly if the bytes on disk drifted.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == LINE + "\n", "entry.txt read-back mismatch"
 
 
 if __name__ == "__main__":
